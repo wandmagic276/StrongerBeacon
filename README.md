@@ -10,7 +10,7 @@ Minecraft 26.4.1 · NeoForge 26.4.1.7-beta · MIT License
 
 ## English
 
-**Push vanilla beacons beyond level 4 — up to level 8 — with mixed-material pyramids, a second page of effects, survival flight, and a new attack boost called True Strength.**
+**Push vanilla beacons beyond level 4 — up to level 8**
 
 Another AIGC garbage of Minecraft but i don't care.Just for testing the quality of AIGC.
 
