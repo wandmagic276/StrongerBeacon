@@ -1,4 +1,4 @@
-**StrongerBeacon 更强大的信标**（SB？？？）
+#**StrongerBeacon 更强大的信标**（SB？？？）
 
 **让信标突破 4 级限制，最高成长到 8 级**
 
