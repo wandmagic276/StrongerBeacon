@@ -1,0 +1,32 @@
+modLoader = "javafml"
+loaderVersion = "[1,)"
+license = "MIT"
+
+[[mods]]
+modId = "strongerbeacon"
+version = "1.0.1"
+displayName = "StrongerBeacon"
+authors = "StrongerBeacon"
+description = '''
+Adds a second page to the beacon screen, fractional whole-layer pyramid bonuses
+(emerald +0.25, diamond +0.5, netherite +1, up to level 8), additional effects
+and amplifiers, and a custom three-level Flight effect.
+'''
+
+[[dependencies.strongerbeacon]]
+modId = "neoforge"
+type = "required"
+versionRange = "[26.4.1.3-beta,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.strongerbeacon]]
+modId = "minecraft"
+type = "required"
+versionRange = "[26.4.1,26.5)"
+ordering = "NONE"
+side = "BOTH"
+
+# NeoForge requires Mixin configs to be declared in mod metadata.
+[[mixins]]
+config = "strongerbeacon.mixins.json"

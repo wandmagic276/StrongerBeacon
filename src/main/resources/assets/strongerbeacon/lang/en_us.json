@@ -1,0 +1,8 @@
+{
+  "effect.strongerbeacon.flight": "Flight",
+  "effect.strongerbeacon.true_strength": "True Strength",
+  "gui.strongerbeacon.page_indicator": "%s/%s",
+  "gui.strongerbeacon.previous_page": "Previous page",
+  "gui.strongerbeacon.next_page": "Next page",
+  "tooltip.strongerbeacon.requires_level": "Requires beacon level %s"
+}

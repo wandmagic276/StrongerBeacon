@@ -1,0 +1,11 @@
+# Local build and test output
+build/
+qa-build/
+dist/
+.qa-tmp/
+
+# Logs and editor files
+*.log
+.idea/
+.vscode/
+*.iml

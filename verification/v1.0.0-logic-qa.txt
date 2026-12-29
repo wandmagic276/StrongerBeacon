@@ -1,0 +1,218 @@
+StrongerBeacon QA mode=logic
+ENV minecraft=26.4.1 player=StrongerBeaconQA playerDim=minecraft:overworld playerPos=(500.5, 240.0, 500.5) playerMode=SPECTATOR alive=true health=20.0 level=minecraft:overworld
+---- layer bonuses and ranges ----
+DIAG layerProbe pos=30, 200, 40 block=Block{minecraft:beacon} base=4 extra=0 beam=1/1 lastCheckY=-65 tickable=false entityTicking=true chunkLoaded=true gameTime=161 tickCount=151 layer1Iron=9 playerDim=minecraft:overworld playerPos=(500.5, 240.0, 500.5) health=20.0
+PASS level.iron4.base
+PASS level.iron4.extraQuarters
+PASS level.iron4.totalQuarters
+PASS level.iron4.displayLevel
+PASS level.iron4.range
+PASS level.emerald4.base
+PASS level.emerald4.extraQuarters
+PASS level.emerald4.totalQuarters
+PASS level.emerald4.displayLevel
+PASS level.emerald4.range
+PASS level.diamond4.base
+PASS level.diamond4.extraQuarters
+PASS level.diamond4.totalQuarters
+PASS level.diamond4.displayLevel
+PASS level.diamond4.range
+PASS level.netherite4.base
+PASS level.netherite4.extraQuarters
+PASS level.netherite4.totalQuarters
+PASS level.netherite4.displayLevel
+PASS level.netherite4.range
+PASS level.mixedDiamondEmeraldLowestWins.base
+PASS level.mixedDiamondEmeraldLowestWins.extraQuarters
+PASS level.mixedDiamondEmeraldLowestWins.totalQuarters
+PASS level.mixedDiamondEmeraldLowestWins.displayLevel
+PASS level.mixedDiamondEmeraldLowestWins.range
+PASS level.netheriteOnly3Layers.base
+PASS level.netheriteOnly3Layers.extraQuarters
+PASS level.netheriteOnly3Layers.totalQuarters
+PASS level.netheriteOnly3Layers.displayLevel
+PASS level.netheriteOnly3Layers.range
+PASS level.goldIronNoBonus.base
+PASS level.goldIronNoBonus.extraQuarters
+PASS level.goldIronNoBonus.totalQuarters
+PASS level.goldIronNoBonus.displayLevel
+PASS level.goldIronNoBonus.range
+PASS level.holeStopsBonusesAbove.base
+PASS level.holeStopsBonusesAbove.extraQuarters
+PASS level.holeStopsBonusesAbove.totalQuarters
+PASS level.holeStopsBonusesAbove.displayLevel
+PASS level.holeStopsBonusesAbove.range
+PASS level.mixedLowestWinsIronAndDiamondNetherite.base
+PASS level.mixedLowestWinsIronAndDiamondNetherite.extraQuarters
+PASS level.mixedLowestWinsIronAndDiamondNetherite.totalQuarters
+PASS level.mixedLowestWinsIronAndDiamondNetherite.displayLevel
+PASS level.mixedLowestWinsIronAndDiamondNetherite.range
+PASS level.mixedLowestWins.displayLevel
+PASS range.allEmerald.totalLevel
+PASS range.allDiamond.totalLevel
+PASS range.allNetherite.totalLevel
+---- level 4 / vanilla-equivalent behavior ----
+PASS level4.totalQuarters
+PASS level4.menuLevels
+PASS level4.menuHasPayment
+PASS thresholds.regen.15
+PASS thresholds.regen.16
+PASS thresholds.amp2.16
+PASS thresholds.luck.19
+PASS thresholds.luck.20
+PASS thresholds.saturation.23
+PASS thresholds.saturation.24
+PASS thresholds.hero.27
+PASS thresholds.hero.28
+PASS thresholds.flight.27
+PASS thresholds.flight.28
+PASS thresholds.flightWithII.28
+PASS thresholds.flightWithIII.31
+PASS thresholds.flightWithIII.32
+PASS thresholds.trueStrength.31
+PASS thresholds.trueStrength.32
+PASS thresholds.trueStrengthWithIII.32
+PASS level4.invalidLuckRejectedAndPaymentKept
+PASS level4.invalidSaturationRejectedAndPaymentKept
+PASS level4.speedRegenAccepted
+PASS level4.storedModeRegen
+PASS level4.menuSecondaryGetterRegen
+PASS level4.speedRegen.speedI
+PASS level4.speedRegen.duration340
+PASS level4.speedRegen.regenPresent
+PASS level4.speedRegen.noSaturation
+PASS level4.legacyLevelII.acceptedAndStored
+PASS level4.speedII.amplifier1
+PASS level4.speedII.noRegen
+PASS level4.legacyRegen.acceptedAndStored
+PASS level4.radiusSetup.speedII
+DIAG applyDirectNull requested=net.minecraft.world.effect.MobEffect@53d1b8ae isPrimary=true required=4 duckPrimary=net.minecraft.world.effect.MobEffect@53d1b8ae total=16 base=4 mode=AMPLIFIER_II playerPos=(92.0, 202.0, 40.5) playerDim=minecraft:overworld playerMode=CREATIVE alive=true health=20.0 areaContains=false nearby=0 nearbySelf=false manualAdd=true manualVisible=true effectCount=1 primaryClass=net.minecraft.core.Holder$Reference
+PASS level4.range50.insideAccepted
+PASS level4.range50.outsideRejected
+PASS level4.worldTickAppliesSpeedII
+PASS level4.retainedSetup.strengthII
+PASS level4.reducedToTwoLayers.base
+PASS level4.reducedToTwoLayers.extraQuarters
+PASS level4.reducedToTwoLayers.totalQuarters
+PASS level4.reducedToTwoLayers.displayLevel
+PASS level4.reducedToTwoLayers.range
+PASS level4.retainedStrengthStillAppliesLikeVanilla
+PASS level4.retainedAmplifierLockedBelowFour
+---- level 5 / emerald whole layers ----
+PASS level5.base
+PASS level5.extraQuarters
+PASS level5.totalQuarters
+PASS level5.displayLevel
+PASS level5.range
+PASS level5.saturationStillLocked
+PASS level5.heroStillLocked
+PASS level5.flightIIILocked
+PASS level5.luckAccepted
+PASS level5.luckI
+PASS level5.luckI.duration380
+PASS level5.luckIIAccepted
+PASS level5.luckII
+PASS level5.luckII.noRegen
+DIAG applyDirectNull requested=net.minecraft.world.effect.MobEffect@76ca377d isPrimary=true required=20 duckPrimary=net.minecraft.world.effect.MobEffect@76ca377d total=20 base=4 mode=AMPLIFIER_II playerPos=(123.5, 202.0, 40.5) playerDim=minecraft:overworld playerMode=CREATIVE alive=true health=20.0 areaContains=false nearby=0 nearbySelf=false manualAdd=true manualVisible=true effectCount=1 primaryClass=net.minecraft.core.Holder$Reference
+PASS level5.range82.insideAccepted
+PASS level5.range82.outsideRejected
+PASS level5.worldTickAppliesLuckII
+---- level 6 / diamond whole layers + saturation ----
+PASS level6.base
+PASS level6.extraQuarters
+PASS level6.totalQuarters
+PASS level6.displayLevel
+PASS level6.range
+PASS level6.strengthSaturationAcceptedAndStored
+PASS level6.strengthI
+PASS level6.strengthI.duration420
+PASS level6.saturationPresent
+PASS level6.saturation.noRegen
+PASS level6.levelIIIStillLocked
+PASS level6.heroStillLocked
+DIAG applyDirectNull requested=net.minecraft.world.effect.MobEffect@35636f7b isPrimary=true required=12 duckPrimary=net.minecraft.world.effect.MobEffect@35636f7b total=24 base=4 mode=SATURATION playerPos=(155.5, 202.0, 40.5) playerDim=minecraft:overworld playerMode=CREATIVE alive=true health=20.0 areaContains=false nearby=0 nearbySelf=false manualAdd=true manualVisible=true effectCount=1 primaryClass=net.minecraft.core.Holder$Reference
+PASS level6.range114.insideAccepted
+PASS level6.range114.outsideRejected
+---- level 7 / Hero + Flight unlocked together; True Strength still locked ----
+PASS level7Top2NetheriteBottom2Diamond.base
+PASS level7Top2NetheriteBottom2Diamond.extraQuarters
+PASS level7Top2NetheriteBottom2Diamond.totalQuarters
+PASS level7Top2NetheriteBottom2Diamond.displayLevel
+PASS level7Top2NetheriteBottom2Diamond.range
+PASS level7.displayLevel
+PASS level7.trueStrengthStillLocked
+PASS level7.levelIIIStillLocked
+PASS level7.flightAndIIAccepted
+PASS level7.flightII.amplifier1
+PASS level7.flightII.duration460
+PASS level7.flightII.noRegen
+PASS level7.heroAccepted
+PASS level7.heroI
+DIAG applyDirectNull requested=net.minecraft.world.effect.MobEffect@3942e49b isPrimary=true required=28 duckPrimary=net.minecraft.world.effect.MobEffect@3942e49b total=28 base=4 mode=NONE playerPos=(188.5, 202.0, 40.5) playerDim=minecraft:overworld playerMode=CREATIVE alive=true health=20.0 areaContains=false nearby=0 nearbySelf=false manualAdd=true manualVisible=true effectCount=1 primaryClass=net.minecraft.core.Holder$Reference
+PASS level7.range146.insideAccepted
+PASS level7.range146.outsideRejected
+---- level 8 / netherite whole layers + True Strength III ----
+PASS level8.base
+PASS level8.extraQuarters
+PASS level8.totalQuarters
+PASS level8.displayLevel
+PASS level8.range
+PASS level8.trueStrengthIIIAcceptedAndStored
+PASS level8.trueStrengthIII.amplifier2
+PASS level8.trueStrengthIII.duration500
+PASS level8.trueStrengthIII.noRegen
+PASS level8.trueStrengthIII.noSaturation
+DIAG applyDirectNull requested=com.strongerbeacon.effect.TrueStrengthMobEffect@60a13288 isPrimary=true required=32 duckPrimary=com.strongerbeacon.effect.TrueStrengthMobEffect@60a13288 total=32 base=4 mode=AMPLIFIER_III playerPos=(219.5, 202.0, 40.5) playerDim=minecraft:overworld playerMode=CREATIVE alive=true health=20.0 areaContains=false nearby=0 nearbySelf=false manualAdd=true manualVisible=true effectCount=1 primaryClass=net.minecraft.core.Holder$Reference
+PASS level8.range178.insideAccepted
+PASS level8.range178.outsideRejected
+PASS level8.worldTickAppliesTrueStrengthIII
+PASS level8.getSecondaryEffectReturnsPrimaryForLevelIII
+PASS level8.damage.strengthAddsFlat3First
+PASS level8.damage.trueStrengthI.factor2_3
+PASS level8.damage.trueStrengthII.factor3_6
+PASS level8.damage.trueStrengthIII.factor4_9
+PASS level8.damage.strengthAlwaysSettlesBeforeTrueStrength
+---- persistence and level-drop gating ----
+PASS persistence.selectTrueStrengthIII
+DIAG persistenceRoundTrip primary=com.strongerbeacon.effect.TrueStrengthMobEffect@60a13288 mode=AMPLIFIER_III tagHasMode=true tag={Levels:4,components:{},id:"minecraft:beacon",primary_effect:"strongerbeacon:true_strength",secondary_effect:"strongerbeacon:true_strength","strongerbeacon:right_mode":4,x:40,y:200,z:40}
+PASS persistence.roundTripTrueStrengthIII
+DIAG persistenceLegacy primary=com.strongerbeacon.effect.TrueStrengthMobEffect@60a13288 mode=AMPLIFIER_II tagHasMode=false
+PASS persistence.legacyNbtInfersLevelII
+PASS levelDrop.diamond.base
+PASS levelDrop.diamond.extraQuarters
+PASS levelDrop.diamond.totalQuarters
+PASS levelDrop.diamond.displayLevel
+PASS levelDrop.diamond.range
+DIAG applyDirectNull requested=com.strongerbeacon.effect.TrueStrengthMobEffect@60a13288 isPrimary=true required=32 duckPrimary=com.strongerbeacon.effect.TrueStrengthMobEffect@60a13288 total=24 base=4 mode=AMPLIFIER_III playerPos=(45.0, 202.0, 40.5) playerDim=minecraft:overworld playerMode=CREATIVE alive=true health=20.0 areaContains=true nearby=1 nearbySelf=true manualAdd=true manualVisible=true effectCount=1 primaryClass=net.minecraft.core.Holder$Reference
+PASS levelDrop.trueStrengthLockedAfterDrop
+PASS levelDrop.selectionRetained
+PASS levelDrop.restoredNetherite
+PASS level8.strengthIII.amplifier2
+PASS levelDrop.strengthIIILockedFallsBackToStrengthI
+PASS levelDrop.strengthSelectionStillIII
+PASS levelDrop.restoreReenablesStrengthIII
+---- custom Flight effect mechanics ----
+PASS flight.initialNoEffect
+PASS flight.effectGrantsMayFly.server
+PASS flight.effectGrantsMayFly.client
+PASS flight.canFly.server
+PASS flight.removalStopsFlight.server
+PASS flight.removalStopsFlight.client
+PASS flight.fallDamageImmunity.noDamageCall
+PASS flight.fallDamageImmunity.healthUnchanged
+PASS flight.multiplier.noEffect
+PASS flight.horizontal.noEffect
+PASS flight.multiplier.flightI
+PASS flight.horizontal.flightI
+PASS flight.multiplier.flightII
+PASS flight.horizontal.flightII
+PASS flight.multiplier.flightIII
+PASS flight.horizontal.flightIII
+PASS flight.multiplier.flightIVCap
+PASS flight.horizontal.flightIVCap
+PASS flight.multiplier.flightVCap
+PASS flight.horizontal.flightVCap
+PASS flight.horizontal.survivalFlightIII
+PASS flight.survivalMayFly
+SUMMARY passed=197 failed=0
+QA_COMPLETE

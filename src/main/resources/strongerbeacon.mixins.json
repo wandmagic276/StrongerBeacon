@@ -1,0 +1,17 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.strongerbeacon.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": [
+    "BeaconBlockEntityMixin",
+    "BeaconMenuMixin",
+    "PlayerFlightSpeedMixin"
+  ],
+  "client": [
+    "LocalPlayerFlightSpeedMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

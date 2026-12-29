@@ -1,0 +1,8 @@
+{
+  "effect.strongerbeacon.flight": "飞行",
+  "effect.strongerbeacon.true_strength": "真实力量",
+  "gui.strongerbeacon.page_indicator": "%s/%s",
+  "gui.strongerbeacon.previous_page": "上一页",
+  "gui.strongerbeacon.next_page": "下一页",
+  "tooltip.strongerbeacon.requires_level": "需要信标等级 %s"
+}
