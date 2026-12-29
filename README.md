@@ -12,12 +12,15 @@ Minecraft 26.4.1 · NeoForge 26.4.1.7-beta · MIT License
 
 **Push vanilla beacons beyond level 4 — up to level 8 — with mixed-material pyramids, a second page of effects, survival flight, and a new attack boost called True Strength.**
 
-StrongerBeacon keeps the familiar beacon pyramid, payment and UI conventions, then adds mixed-material layers, a second page of effects, real survival flight, and a new attack boost called True Strength. Your beacon works the way you remember — it simply goes further.
+Another AIGC garbage of Minecraft but i don't care.Just for testing the quality of AIGC.
+
+StrongerBeacon keeps the familiar beacon pyramid, payment and UI conventions, then adds mixed-material layers, a second page of effects, survival flight, and a new attack boost called True Strength. Your beacon works the way you remember — it simply goes further.
+It is not breaking the balance of the game somehow because the most broken effect is too expensive for vanilla.
+Time to mine 6k+ ancient debris for an useless "Extreme" power!
 
 ### Highlights
 
 - **Beacons up to level 8**, with a maximum range of **178 blocks**.
-- **Mixed-material pyramids**: each layer takes the lowest tier present.
 - **A second beacon page** with Luck, Saturation, Hero of the Village, Flight and True Strength.
 - **Survival and Adventure flight** at level 7.
 - **True Strength**, a new level-8 primary effect.
@@ -80,27 +83,28 @@ With True Strength level `t` and damage before it is applied equal to `x`, the f
 
 If you have both vanilla Strength and True Strength, vanilla Strength's flat attack-damage bonus is applied first, then True Strength multiplies the result. For example, with Strength I adding 3 damage, True Strength I gives `(base attack damage + 3) × 2.3`.
 
+Yeah it is what Strength looks like in 1.7,so it calls TRUE STRENGTH.Unbalance for sure,but expensive.
+
 ### Requirements & compatibility
 
-- Minecraft **26.4.1**, NeoForge **26.4.1.7-beta**, Java **25**.
+- Minecraft **26.4.1**, NeoForge **26.4.1.7-beta**, Java **25**.It only fits in 26.4.1 for the latest version of Anvilcraft, if you want this mod in another versions, just pull request! Feel free to change it or feed the code for AIGC, it's just an AIGC garbage i don't really care. 
 - Drop the JAR into `mods/`; no extra mod dependencies or configuration are required.
 - Works in singleplayer; for multiplayer, install it on both the client and the server.
 - Does not replace the vanilla beacon block, block entity type or menu type, so existing beacons in your world keep working.
-
-Whether you want more freedom to decorate your beacon pyramid, a larger beacon range, convenient survival flight, or a stronger attack boost, StrongerBeacon is a straightforward expansion that fits into the game you already play.
 
 ---
 
 ## 简体中文
 
-**让信标突破 4 级限制，最高成长到 8 级；混合材质底座、第二页效果、生存飞行与全新攻击增益“真实力量”。**
+**让信标突破 4 级限制，最高成长到 8 级**
 
-StrongerBeacon 在保留原版信标金字塔、付款方式和操作习惯的基础上，加入混合材质底座、翻页效果界面、生存飞行能力和全新的攻击增益“真实力量”。你仍然可以用熟悉的方式搭建信标，只是这次，底座可以更漂亮，奖励也更高。
+更强大的信标（StrongerBeacon） 在保留原版信标金字塔的基础上，加入翻页效果界面、在生存模式飞行的能力和全新的攻击增益“真实力量”。你仍然可以像以前一样搭建信标，只是这次，更好的底座不是毫无意义的，是时候花6k残骸做满级下界合金信标和你的好友装逼了。
+
+这确实是AI生成的垃圾。我不在乎，本来就是测试和调教ai用的，mc也不差这一个ai生成的垃圾。
 
 ### 主要内容
 
 - **更高等级**：信标最高 8 级，最大范围 178 格。
-- **混合材质底座**：每层取该层最低档材质，允许混色，不必整层同色。
 - **两页信标界面**：幸运、饱和、村庄英雄、飞行、真实力量与 III 级增幅。
 - **生存飞行**：7 级解锁，可双击空格切换创造式飞行。
 - **真实力量**：8 级主效果，提供独立的攻击伤害倍率。
@@ -137,7 +141,7 @@ StrongerBeacon 在保留原版信标金字塔、付款方式和操作习惯的�
 | 7 | 村庄英雄、飞行 |
 | 8 | 真实力量、III 级增幅（辅助效果） |
 
-第一页仍然可以选择速度、急迫、抗性提升、跳跃提升、力量、生命恢复与 II 级增幅。最多选择一个主效果，以及右栏的一项：生命恢复、饱和或 II / III 增幅。II / III 会提升当前主效果，生命恢复和饱和则作为独立的 I 级效果生效。更换主效果会清空已选的 II / III，但保留生命恢复或饱和。翻页和取消不会提交选择或消耗付款，只有点击确认才会生效。
+第一页仍然可以选择速度、急迫、抗性提升、跳跃提升、力量、生命恢复与 II 级增幅。最多选择一个主效果，以及右栏的一项：生命恢复、饱和或 II / III 增幅。II / III 会提升当前主效果，生命恢复和饱和则作为独立的 I 级效果生效。更换主效果会清空已选的 II / III，但保留生命恢复或饱和。翻页和取消不会消耗信标格的物品，只有点击确认才会生效。
 
 ### 飞行
 
@@ -163,14 +167,15 @@ StrongerBeacon 在保留原版信标金字塔、付款方式和操作习惯的�
 
 如果同时拥有原版力量和真实力量，会先结算原版力量的固定攻击伤害加成，再乘以真实力量的倍率。例如原版力量 I 使基础攻击伤害增加 3 点，那么真实力量 I 的最终伤害为 `(基础攻击伤害 + 3) × 2.3`。
 
+是的，你知道这是什么，这就是低版本的力量效果。它需要8级信标是因为它真的很超模。
+
 ### 安装与兼容
 
-- Minecraft **26.4.1**、NeoForge **26.4.1.7-beta**、Java **25**。
+- Minecraft **26.4.1**、NeoForge **26.4.1.7-beta**、Java **25**。目前只支持26.4.1，为了能和最新版本铁砧工艺共存。如果有想要降版本的，完全可以提出或者自行pull request，不过无论如何，这个模组是开源的ai垃圾，你完全可以再把他重新喂回ai，我没意见。
 - 将 JAR 放入 `mods/` 即可，无需额外前置模组或配置。
 - 单人游戏可直接使用；多人游戏中客户端和服务端都需要安装。
 - 不替换原版信标方块、方块实体类型或菜单类型，已有存档中的信标可以继续使用。
 
-无论你是想给信标金字塔更多装饰空间，还是想追求更高的范围、更方便的飞行和更强的攻击增益，StrongerBeacon 都提供了一个简单直接的扩展。
 
 ---
 
