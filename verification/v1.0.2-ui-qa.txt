@@ -1,0 +1,75 @@
+StrongerBeacon QA mode=ui
+ENV minecraft=26.4.1 player=StrongerBeaconQA playerDim=minecraft:overworld playerPos=(500.5, 240.0, 500.5) playerMode=SPECTATOR alive=true health=20.0 level=minecraft:overworld
+---- English UI (en_us) ----
+PASS ui.english.localeIsEnUs
+---- level 6 UI gating ----
+PASS ui.level6.screenOpened
+PASS ui.level6.initialPage
+PASS ui.level6.initialNoSelection
+PASS ui.level6.nextEnabled
+PASS ui.level6.previousDisabled
+PASS ui.english.level6PageOneChrome
+PASS ui.english.level6PageOneNoChinese
+PASS ui.english.level6PageOneVanillaButtons
+PASS ui.level6.pageAfterNext
+PASS ui.level6.primaryKeptAcrossPage
+PASS ui.english.level6PageTwoChrome
+PASS ui.english.level6PageTwoNoChinese
+PASS ui.english.level6PageTwoCustomEffectsAndRequirements
+PASS ui.level6.luckUnlocked
+PASS ui.level6.heroLocked
+PASS ui.level6.flightLocked
+PASS ui.level6.trueStrengthLocked
+PASS ui.level6.saturationUnlocked
+PASS ui.level6.levelIIILocked
+PASS ui.level6.hiddenSelectionNotSent
+SHOT ui_level6_page2_locked ui-shots\ui_level6_page2_locked.png
+PASS ui.level6.cancelKeepsServerSelectionEmpty
+---- level 8 UI pagination and cross-page selection ----
+PASS ui.level8.initialPage
+PASS ui.level8.initialNoSelection
+PASS ui.level8.pageOneVanillaEffectsEnabled
+SHOT ui_level8_page1_initial ui-shots\ui_level8_page1_initial.png
+PASS ui.level8.levelIINotSelectedYet
+PASS ui.level8.levelIIOfferShownAfterPrimary
+PASS ui.level8.strengthIISelected
+PASS ui.level8.levelIISelectedFlag
+SHOT ui_level8_page1_strength_ii ui-shots\ui_level8_page1_strength_ii.png
+PASS ui.level8.flipToPage2
+PASS ui.level8.flipPreservesStrengthII
+PASS ui.level8.page2HidesPage1Buttons
+PASS ui.level8.page2ShowsNewButtons
+PASS ui.level8.heroAndFlightShareRow
+PASS ui.level8.singleEffectRowsCenteredLikeVanilla
+PASS ui.level8.selectionNotSentWhileFlipping
+PASS ui.level8.primaryChangeClearsAmplifier
+PASS ui.level8.flightSelected
+SHOT ui_level8_page2_flight ui-shots\ui_level8_page2_flight.png
+PASS ui.level8.flipBackToPage1
+PASS ui.level8.backPreservesFlight
+PASS ui.level8.regenSelectedFromPage1
+PASS ui.level8.regenSelectedFlag
+SHOT ui_level8_page1_regen_with_flight ui-shots\ui_level8_page1_regen_with_flight.png
+PASS ui.level8.flipPreservesFlightAndRegen
+PASS ui.level8.regenNotShownSelectedOnPage2
+PASS ui.level8.switchRightToLevelII
+PASS ui.level8.flipPreservesFlightAndLevelII
+PASS ui.level8.trueStrengthChangeClearsAmplifier
+PASS ui.level8.trueStrengthSelectedFlightDeselected
+PASS ui.level8.crossPageTrueStrengthIII
+PASS ui.level8.trueStrengthAndLevelIIISelectedFlags
+PASS ui.english.level8PageTwoFinalNoChinese
+PASS ui.english.level8PageTwoTrueStrengthIII
+SHOT ui_level8_page2_true_strength_iii ui-shots\ui_level8_page2_true_strength_iii.png
+PASS ui.level8.confirmClosesScreen
+PASS ui.level8.serverStoredTrueStrengthIII
+PASS ui.level8.confirmConsumedPayment
+PASS ui.level8.beaconAppliesTrueStrengthIIIAfterConfirm
+SHOT ui_hud_true_strength_iii ui-shots\ui_hud_true_strength_iii.png
+---- AnvilCraft cursed-gold beacon conversion via custom UI ----
+PASS ui.anvilcraft.speedSelectedWithCursedPayment
+PASS ui.anvilcraft.confirmEnabledWithCursedPayment
+PASS ui.anvilcraft.corruptedBeaconAfterConfirm
+PASS ui.anvilcraft.cursedGoldPaymentConsumed
+SUMMARY passed=60 failed=0
+QA_COMPLETE

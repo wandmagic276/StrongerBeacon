@@ -28,8 +28,10 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
@@ -44,6 +46,7 @@ import net.minecraft.world.entity.player.Abilities;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.BeaconMenu;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Block;
@@ -52,6 +55,7 @@ import net.minecraft.world.level.block.entity.BeaconBlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.fml.loading.FMLPaths;
+import net.neoforged.fml.ModList;
 
 /**
  * Sequential QA driver. Tests run on a worker thread and bounce every world or
@@ -295,6 +299,45 @@ final class QaTests {
         this.testLevelEight();
         this.testPersistenceAndLevelDrop();
         this.testFlightMechanics();
+        this.testAnvilCraftCursedBeacon();
+    }
+
+    private void testAnvilCraftCursedBeacon() throws Exception {
+        this.section("AnvilCraft cursed-gold beacon conversion");
+        if (!ModList.get().isLoaded("anvilcraft")) {
+            this.line("SKIP anvilcraft.notLoaded");
+            return;
+        }
+        Block cursedBlock = anvilcraftBlock("cursed_gold_block");
+        Block corruptedBeacon = anvilcraftBlock("corrupted_beacon");
+        Item cursedIngot = anvilcraftItem("cursed_gold_ingot");
+        if (cursedBlock == null || corruptedBeacon == null || cursedIngot == null) {
+            this.line("SKIP anvilcraft.entriesMissing");
+            return;
+        }
+
+        // Four complete cursed-gold layers make AnvilCraft's conversion
+        // deterministic (100%). Calling the extended menu commit must reach
+        // vanilla BeaconMenu.updateEffects and therefore AnvilCraft's
+        // PaymentSlot.remove injection point.
+        this.buildControlled(
+                new Block[] {cursedBlock, cursedBlock, cursedBlock, cursedBlock}, 0, null);
+        boolean converted = this.onServer(() -> {
+            BeaconMenu menu = this.newPaidMenuWithoutPayment();
+            menu.getSlot(0).set(new ItemStack(cursedIngot));
+            boolean accepted = ((StrongerBeaconMenu) menu).strongerbeacon$setEffects(
+                    Optional.of(MobEffects.SPEED), RightMode.NONE);
+            return accepted
+                    && this.level.getBlockState(CONTROLLED_POS).is(corruptedBeacon)
+                    && !menu.hasPayment();
+        });
+        this.check("anvilcraft.cursedGoldConvertedBeacon", converted);
+        this.check("anvilcraft.corruptedBeaconBlockEntity", this.onServer(() -> {
+            BlockEntity blockEntity = this.level.getBlockEntity(CONTROLLED_POS);
+            return this.level.getBlockState(CONTROLLED_POS).is(corruptedBeacon)
+                    && blockEntity != null
+                    && !(blockEntity instanceof BeaconBlockEntity);
+        }));
     }
 
     private record Snapshot(int base, int extra, int total) {
@@ -1541,6 +1584,36 @@ final class QaTests {
             return instance != null && instance.getAmplifier() == 2;
         }));
         this.captureUi("ui_hud_true_strength_iii");
+
+        this.section("AnvilCraft cursed-gold beacon conversion via custom UI");
+        if (!ModList.get().isLoaded("anvilcraft")) {
+            this.line("SKIP anvilcraft.notLoaded");
+            return;
+        }
+        Block cursedBlock = anvilcraftBlock("cursed_gold_block");
+        Block corruptedBeacon = anvilcraftBlock("corrupted_beacon");
+        Item cursedIngot = anvilcraftItem("cursed_gold_ingot");
+        if (cursedBlock == null || corruptedBeacon == null || cursedIngot == null) {
+            this.line("SKIP anvilcraft.entriesMissing");
+            return;
+        }
+
+        this.buildControlled(
+                new Block[] {cursedBlock, cursedBlock, cursedBlock, cursedBlock}, 0, null);
+        this.equipUiNearControlled();
+        this.openBeaconUi(new ItemStack(cursedIngot));
+        this.uiClickEffect(MobEffects.SPEED);
+        this.check("ui.anvilcraft.speedSelectedWithCursedPayment",
+                this.uiState().primary() == MobEffects.SPEED.value());
+        this.check("ui.anvilcraft.confirmEnabledWithCursedPayment",
+                Boolean.TRUE.equals(this.buttonFlags("ConfirmButton", null, null).active()));
+        this.uiClickConfirm();
+        this.awaitClientScreenClosed();
+        this.awaitTicks(6);
+        this.check("ui.anvilcraft.corruptedBeaconAfterConfirm", this.onServer(() ->
+                this.level.getBlockState(CONTROLLED_POS).is(corruptedBeacon)));
+        this.check("ui.anvilcraft.cursedGoldPaymentConsumed",
+                this.onServer(() -> !this.serverOpenMenu.hasPayment()));
     }
 
     private void equipUiNearControlled() throws Exception {
@@ -1570,13 +1643,17 @@ final class QaTests {
     }
 
     private void openBeaconUi() throws Exception {
+        this.openBeaconUi(new ItemStack(Items.EMERALD));
+    }
+
+    private void openBeaconUi(ItemStack payment) throws Exception {
         this.serverOpenMenu = this.onServer(() -> {
             this.player.removeAllEffects();
             this.player.openMenu(this.controlledBeacon);
             if (!(this.player.containerMenu instanceof BeaconMenu menu)) {
                 throw new IllegalStateException("Opening beacon did not create BeaconMenu");
             }
-            menu.getSlot(0).set(new ItemStack(Items.EMERALD));
+            menu.getSlot(0).set(payment.copy());
             return menu;
         });
         long deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(10L);
@@ -2139,6 +2216,18 @@ final class QaTests {
         } catch (ReflectiveOperationException exception) {
             throw new RuntimeException(exception);
         }
+    }
+
+    private static @org.jspecify.annotations.Nullable Block anvilcraftBlock(String path) {
+        return BuiltInRegistries.BLOCK
+                .getOptional(Identifier.fromNamespaceAndPath("anvilcraft", path))
+                .orElse(null);
+    }
+
+    private static @org.jspecify.annotations.Nullable Item anvilcraftItem(String path) {
+        return BuiltInRegistries.ITEM
+                .getOptional(Identifier.fromNamespaceAndPath("anvilcraft", path))
+                .orElse(null);
     }
 
     private BeaconMenu newPaidMenu() {

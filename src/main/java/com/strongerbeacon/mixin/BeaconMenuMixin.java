@@ -10,13 +10,14 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.BeaconMenu;
 import net.minecraft.world.inventory.ContainerData;
-import net.minecraft.world.inventory.ContainerLevelAccess;
-import net.minecraft.world.level.Level;
 import org.jspecify.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.ModifyArg;
+import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /**
@@ -32,8 +33,13 @@ public abstract class BeaconMenuMixin implements StrongerBeaconMenu {
     @Shadow
     private ContainerData beaconData;
 
-    @Shadow
-    private ContainerLevelAccess access;
+    @Unique
+    @Nullable
+    private RightMode strongerbeacon$requestedMode;
+
+    @Unique
+    @Nullable
+    private RightMode strongerbeacon$activeMode;
 
     @Override
     public int strongerbeacon$getRightMode() {
@@ -50,47 +56,81 @@ public abstract class BeaconMenuMixin implements StrongerBeaconMenu {
         }
 
         Holder<MobEffect> primaryEffect = primary.orElse(null);
-        int totalQuarterLevels = this.beaconData.get(0);
         RightMode normalizedMode = StrongerBeaconRules.normalizeMode(primaryEffect, mode);
-        if (!StrongerBeaconRules.isValidSelection(primaryEffect, normalizedMode, totalQuarterLevels)) {
-            return false;
+        // Route the commit through vanilla's updateEffects. This keeps the
+        // original payment-slot removal call site alive for other mods (for
+        // example AnvilCraft's cursed-gold beacon conversion) while our
+        // redirects below keep the extended right-column mode in data slot 2.
+        this.strongerbeacon$requestedMode = normalizedMode;
+        try {
+            Holder<MobEffect> secondary =
+                    StrongerBeaconRules.secondaryPowerFor(primaryEffect, normalizedMode);
+            return ((BeaconMenu) (Object) this).updateEffects(
+                    primary, Optional.ofNullable(secondary));
+        } finally {
+            this.strongerbeacon$requestedMode = null;
         }
-
-        // Setting slot 1 while slot 2 still holds the old mode briefly derives
-        // an intermediate secondaryPower, then setting slot 2 settles the final
-        // state. Both writes go through the server-side ContainerData bridge.
-        this.beaconData.set(1, BeaconMenu.encodeEffect(primaryEffect));
-        this.beaconData.set(2, normalizedMode.id());
-        self.slots.get(0).remove(1);
-        this.access.execute(Level::blockEntityChanged);
-        return true;
     }
 
     /**
-     * Keeps the vanilla packet path working: secondary == primary means the
-     * Level II amplifier toggle, and Regeneration / Saturation are independent
-     * auxiliary effects.
+     * Captures the semantic right-column mode for the duration of the vanilla
+     * method. Our own confirmation path supplies it explicitly (including the
+     * level-III mode, which vanilla cannot encode); direct callers of
+     * BeaconMenu.updateEffects use its legacy secondary-effect convention.
      */
-    @Inject(method = "updateEffects", at = @At("HEAD"), cancellable = true)
-    private void strongerbeacon$updateEffects(
+    @Inject(method = "updateEffects", at = @At("HEAD"))
+    private void strongerbeacon$beginUpdateEffects(
             Optional<Holder<MobEffect>> primary,
             Optional<Holder<MobEffect>> secondary,
             CallbackInfoReturnable<Boolean> cir) {
-        RightMode mode = RightMode.NONE;
-        if (secondary.isPresent()) {
-            Holder<MobEffect> secondaryEffect = secondary.get();
-            if (primary.isPresent() && sameEffect(primary.get(), secondaryEffect)) {
-                mode = RightMode.AMPLIFIER_II;
-            } else if (sameEffect(MobEffects.REGENERATION, secondaryEffect)) {
-                mode = RightMode.REGENERATION;
-            } else if (sameEffect(MobEffects.SATURATION, secondaryEffect)) {
-                mode = RightMode.SATURATION;
-            } else {
-                cir.setReturnValue(false);
-                return;
-            }
-        }
-        cir.setReturnValue(((StrongerBeaconMenu) this).strongerbeacon$setEffects(primary, mode));
+        this.strongerbeacon$activeMode = this.strongerbeacon$requestedMode != null
+                ? this.strongerbeacon$requestedMode
+                : strongerbeacon$legacyMode(primary.orElse(null), secondary.orElse(null));
+    }
+
+    /**
+     * The vanilla method validates against base levels (1..4). Our data bridge
+     * stores total quarter-levels in slot 0 and the extended selection rules
+     * must validate against that value, so replace only that predicate while
+     * leaving every surrounding vanilla step intact.
+     */
+    @Redirect(
+            method = "updateEffects",
+            at = @At(
+                    value = "INVOKE",
+                    target = "Lnet/minecraft/world/level/block/entity/BeaconBlockEntity;validateEffects(Lnet/minecraft/core/Holder;Lnet/minecraft/core/Holder;I)Z"))
+    private boolean strongerbeacon$validateEffects(
+            @Nullable Holder<MobEffect> primary,
+            @Nullable Holder<MobEffect> secondary,
+            int totalQuarterLevels) {
+        RightMode mode = this.strongerbeacon$activeMode;
+        return mode != null
+                && StrongerBeaconRules.isValidSelection(primary, mode, totalQuarterLevels);
+    }
+
+    /**
+     * Vanilla writes an encoded secondary effect to slot 2. In our three-value
+     * bridge slot 2 is the right-column mode id, so translate only the value
+     * passed to the second ContainerData.set call.
+     */
+    @ModifyArg(
+            method = "updateEffects",
+            at = @At(
+                    value = "INVOKE",
+                    target = "Lnet/minecraft/world/inventory/ContainerData;set(II)V",
+                    ordinal = 1),
+            index = 1)
+    private int strongerbeacon$writeRightMode(int encodedSecondary) {
+        RightMode mode = this.strongerbeacon$activeMode;
+        return mode == null ? encodedSecondary : mode.id();
+    }
+
+    @Inject(method = "updateEffects", at = @At("RETURN"))
+    private void strongerbeacon$endUpdateEffects(
+            Optional<Holder<MobEffect>> primary,
+            Optional<Holder<MobEffect>> secondary,
+            CallbackInfoReturnable<Boolean> cir) {
+        this.strongerbeacon$activeMode = null;
     }
 
     /**
@@ -106,5 +146,24 @@ public abstract class BeaconMenuMixin implements StrongerBeaconMenu {
 
     private static boolean sameEffect(Holder<MobEffect> first, Holder<MobEffect> second) {
         return first.equals(second) || first.value() == second.value();
+    }
+
+    @Unique
+    @Nullable
+    private static RightMode strongerbeacon$legacyMode(
+            @Nullable Holder<MobEffect> primary, @Nullable Holder<MobEffect> secondary) {
+        if (secondary == null) {
+            return RightMode.NONE;
+        }
+        if (primary != null && sameEffect(primary, secondary)) {
+            return RightMode.AMPLIFIER_II;
+        }
+        if (sameEffect(MobEffects.REGENERATION, secondary)) {
+            return RightMode.REGENERATION;
+        }
+        if (sameEffect(MobEffects.SATURATION, secondary)) {
+            return RightMode.SATURATION;
+        }
+        return null;
     }
 }

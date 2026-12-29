@@ -8,7 +8,7 @@ param(
 $ErrorActionPreference = 'Stop'
 
 $projectRoot = $PSScriptRoot
-$modVersion = '1.0.1'
+$modVersion = '1.0.2'
 $neoforgeVersion = '26.4.1.7-beta'
 $minecraftVersion = '26.4.1.7-beta'
 

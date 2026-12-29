@@ -11,7 +11,7 @@ $minecraftVersion = '26.4.1.7-beta'
 $javac = Join-Path $jdkBin 'javac.exe'
 $jarTool = Join-Path $jdkBin 'jar.exe'
 
-$modJar = Join-Path $projectRoot 'dist\strongerbeacon-neoforge-26.4.1-1.0.1.jar'
+$modJar = Join-Path $projectRoot 'dist\strongerbeacon-neoforge-26.4.1-1.0.2.jar'
 if (-not (Test-Path -LiteralPath $modJar)) {
     throw "Build the main mod first: $modJar"
 }
@@ -41,7 +41,7 @@ $sources = Get-ChildItem -LiteralPath (Join-Path $projectRoot 'qa-src\java') -Re
 if ($LASTEXITCODE -ne 0) { throw "javac failed with exit code $LASTEXITCODE" }
 
 Copy-Item -Path (Join-Path $projectRoot 'qa-src\resources\*') -Destination $classesDirectory -Recurse -Force
-$qaJar = Join-Path $projectRoot 'qa-build\strongerbeacon_qa-1.0.1.jar'
+$qaJar = Join-Path $projectRoot 'qa-build\strongerbeacon_qa-1.0.2.jar'
 if (Test-Path -LiteralPath $qaJar) {
     Remove-Item -LiteralPath $qaJar -Force
 }

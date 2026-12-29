@@ -4,7 +4,7 @@ license = "MIT"
 
 [[mods]]
 modId = "strongerbeacon_qa"
-version = "1.0.1"
+version = "1.0.2"
 displayName = "StrongerBeacon QA"
 description = "Test-only harness for StrongerBeacon. Never shipped."
 
@@ -25,6 +25,6 @@ side = "BOTH"
 [[dependencies.strongerbeacon_qa]]
 modId = "strongerbeacon"
 type = "required"
-versionRange = "[1.0.1,)"
+versionRange = "[1.0.2,)"
 ordering = "NONE"
 side = "BOTH"
