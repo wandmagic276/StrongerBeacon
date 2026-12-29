@@ -2,7 +2,8 @@
 
 Minecraft 26.4.1 · NeoForge 26.4.1.7-beta · MIT License
 
-**Download:** [v1.0.1 — strongerbeacon-neoforge-26.4.1-1.0.1.jar](https://github.com/wandmagic276/StrongerBeacon/releases/tag/v1.0.1)
+**Download:** [Download StrongerBeacon 1.0.2](https://github.com/wandmagic276/StrongerBeacon/releases/tag/v1.0.2) · 
+[Direct JAR](https://github.com/wandmagic276/StrongerBeacon/releases/download/v1.0.2/strongerbeacon-neoforge-26.4.1-1.0.2.jar)
 
 [English](#english) · [简体中文](#简体中文) · [Technical documentation](README.zh-CN.md)
 
